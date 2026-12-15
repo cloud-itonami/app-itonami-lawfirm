@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-lawfirm
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.lawfirmpracticeos.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-lawfirm")
+  (:iri-base "https://itonami.cloud/ns/lawfirm-practice-os#")
+
+  (class :lawfirm-practice-os/Matter
+    (:extends [:kotoba/Resource])
+    (:implements [:lawfirm-practice-os/DomainGovernedArtifact])
+    (:primary-key :lawfirm-practice-os/entityId)
+    (:required [:lawfirm-practice-os/entityId :lawfirm-practice-os/matterTitle :lawfirm-practice-os/matterStatus :lawfirm-practice-os/practiceArea :lawfirm-practice-os/intakeDate :lawfirm-practice-os/closingDate :lawfirm-practice-os/isActive])
+    (:invariant "No state transition may occur on a Matter without a corresponding GovernedDecision record authored by an Attorney.")
+    (:meaning "Represents a decision that must pass through an attorney before any downstream action is permitted."))
+
+  (class :lawfirm-practice-os/Attorney
+    (:extends [:kotoba/Resource])
+    (:implements [:lawfirm-practice-os/DomainGovernedArtifact])
+    (:primary-key :lawfirm-practice-os/entityId)
+    (:required [:lawfirm-practice-os/entityId :lawfirm-practice-os/attorneyName :lawfirm-practice-os/licenseNumber :lawfirm-practice-os/isPartner :lawfirm-practice-os/joinedDate :lawfirm-practice-os/trustAccountAuthorized])
+    (:invariant "Once a TrustEntry or Matter status transition is recorded, it cannot be altered—only new compensating entries may be appended.")
+    (:meaning "Enforces immutability of financial and lifecycle records; entries are never modified or deleted."))
+
+  (class :lawfirm-practice-os/Engagement
+    (:extends [:kotoba/Resource])
+    (:implements [:lawfirm-practice-os/DomainGovernedArtifact])
+    (:primary-key :lawfirm-practice-os/entityId)
+    (:required [:lawfirm-practice-os/entityId :lawfirm-practice-os/engagementDate :lawfirm-practice-os/engagementTerms :lawfirm-practice-os/feeStructure :lawfirm-practice-os/isJointEngagement])
+    (:invariant "A Matter cannot transition from 'intake' to 'active' unless a ConflictScreening record with screeningResult of 'clear' or 'resolved-by-waive")
+    (:meaning "A structural gate that prevents matter progression if conflict screening has not been completed."))
+
+  (class :lawfirm-practice-os/ConflictScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:lawfirm-practice-os/DomainGovernedArtifact])
+    (:primary-key :lawfirm-practice-os/entityId)
+    (:required [:lawfirm-practice-os/entityId :lawfirm-practice-os/screeningDate :lawfirm-practice-os/screeningResult :lawfirm-practice-os/hasConflict :lawfirm-practice-os/waiverObtained :lawfirm-practice-os/screeningNotes])
+    (:invariant "A TrustEntry with entryType 'disbursement' cannot be marked as executed unless isApproved is true and approvingAttorneyId is non-null.")
+    (:meaning "Defines the boundary between recording a trust transaction and executing it."))
+
+  (class :lawfirm-practice-os/Deadline
+    (:extends [:kotoba/Resource])
+    (:implements [:lawfirm-practice-os/DomainGovernedArtifact])
+    (:primary-key :lawfirm-practice-os/entityId)
+    (:required [:lawfirm-practice-os/entityId :lawfirm-practice-os/deadlineDate :lawfirm-practice-os/deadlineType :lawfirm-practice-os/isCompliant :lawfirm-practice-os/escalationLevel :lawfirm-practice-os/daysRemaining])
+    (:invariant "If daysRemaining drops below 3 and isCompliant is false, escalationLevel must be at least 1.")
+    (:meaning "Monitors deadlines and enforces escalation protocols when approaching or past due."))
+
+  (class :lawfirm-practice-os/TrustEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:lawfirm-practice-os/DomainGovernedArtifact])
+    (:primary-key :lawfirm-practice-os/entityId)
+    (:required [:lawfirm-practice-os/entityId :lawfirm-practice-os/entryDate :lawfirm-practice-os/entryType :lawfirm-practice-os/amount :lawfirm-practice-os/isApproved :lawfirm-practice-os/approvingAttorneyId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only ledger entry for trust account deposits and disbursements, requiring attorney approval for outflows."))
+
+  (relation :lawfirm-practice-os/matterHasEngagement
+    (:from :lawfirm-practice-os/Matter)
+    (:to :lawfirm-practice-os/Engagement)
+    (:foreign-key :lawfirm-practice-os/entityId))
+
+  (relation :lawfirm-practice-os/engagementAssignedToAttorney
+    (:from :lawfirm-practice-os/Engagement)
+    (:to :lawfirm-practice-os/Attorney)
+    (:foreign-key :lawfirm-practice-os/entityId))
+
+  (relation :lawfirm-practice-os/matterHasConflictScreening
+    (:from :lawfirm-practice-os/Matter)
+    (:to :lawfirm-practice-os/ConflictScreening)
+    (:foreign-key :lawfirm-practice-os/entityId))
+
+  (relation :lawfirm-practice-os/matterHasDeadlines
+    (:from :lawfirm-practice-os/Matter)
+    (:to :lawfirm-practice-os/Deadline)
+    (:foreign-key :lawfirm-practice-os/entityId))
+
+  (relation :lawfirm-practice-os/matterHasTrustEntries
+    (:from :lawfirm-practice-os/Matter)
+    (:to :lawfirm-practice-os/TrustEntry)
+    (:foreign-key :lawfirm-practice-os/entityId))
+
+  (action :lawfirm-practice-os/open-matter
+    (:target :lawfirm-practice-os/Matter)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new matter record and initiates the intake workflow, setting status to 'intake' and recording the intake date."))
+
+  (action :lawfirm-practice-os/perform-conflict-screening
+    (:target :lawfirm-practice-os/ConflictScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a conflict-of-interest screening against a matter, capturing the screening result and whether any conflicts were found."))
+
+  (action :lawfirm-practice-os/approve-trust-disbursement
+    (:target :lawfirm-practice-os/TrustEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a trust account disbursement entry as approved by an attorney, which is a prerequisite for the disbursement to be executed."))
+
+  (action :lawfirm-practice-os/close-matter
+    (:target :lawfirm-practice-os/Matter)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a matter to closed status, records the closing date, and sets isActive to false."))
+
+  (action :lawfirm-practice-os/escalate-deadline
+    (:target :lawfirm-practice-os/Deadline)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Increases the escalation level of a deadline when it is approaching or has been missed, triggering notification workflows."))
+
+)
