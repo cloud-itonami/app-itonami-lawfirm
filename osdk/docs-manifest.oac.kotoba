@@ -1,0 +1,54 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-lawfirm
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.lawfirmpracticeos.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-lawfirm")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 7)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 6648)
+    (:md/sha256 "673147a3adea41e53c418738360c29e07f83dea0066e30838b59762ddd3d55a6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 15832)
+    (:md/sha256 "79d418e44056a78e0520aed21afe54136cc4efb131e6f487e2555355ae058812"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "appview/README.md")
+    (:md/role :readme)
+    (:md/bytes 490)
+    (:md/sha256 "ace42ca4e018bcda33815ca452b323d64ab4b5d29242d8eb76fc91849a772dcf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "appview/etzhayyim-wasm-lawfirm-lf1rm8k0/DEPLOY.md")
+    (:md/role :doc)
+    (:md/bytes 4239)
+    (:md/sha256 "b38ffc8459eb249e3a696c256d565f704a9d3b8a105576e6b12040d1b7a4e364"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "appview/etzhayyim-wasm-lawfirm-lf1rm8k0/svelte/README.md")
+    (:md/role :readme)
+    (:md/bytes 3028)
+    (:md/sha256 "6ceadb0e9b7d0f0ad17f75854f1e2cbd830b996b38abfd50fbcf4748c7c4f880"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/operator-guide.md")
+    (:md/role :doc)
+    (:md/bytes 21693)
+    (:md/sha256 "ae42fd07c09fce6db98dbf8e24a2de3d0f3ba27b8b76b16a7d79912229ebfeaf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/partner-recruitment.md")
+    (:md/role :doc)
+    (:md/bytes 13734)
+    (:md/sha256 "b0c88ccddab6449033a4c2bcc2722ad7857594dd66e4e07694722824118718bc"))
+
+)

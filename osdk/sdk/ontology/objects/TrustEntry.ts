@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Matter } from './Matter.js';
+import type { Attorney } from './Attorney.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,39 @@ import type {
 
 export namespace TrustEntry {
   export type PropertyKeys =
-    | 'amount'
-    | 'approvingAttorneyId'
+    | 'approvedByAttorneyId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'entryDate'
-    | 'entryType'
+    | 'entryAmount'
+    | 'entryDirection'
     | 'executionMode'
     | 'governanceStatus'
     | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'recordedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly matter: $SingleLinkAccessor<Matter>;
+    readonly approvingAttorney: $SingleLinkAccessor<Attorney>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Amount'
+     *   display name: 'ApprovedByAttorneyId'
      */
-    readonly amount: $PropType['double'] | undefined;
+    readonly approvedByAttorneyId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ApprovingAttorneyId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvingAttorneyId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,15 +71,15 @@ export namespace TrustEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntryDate'
+     *   display name: 'EntryAmount'
      */
-    readonly entryDate: $PropType['timestamp'] | undefined;
+    readonly entryAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EntryType'
+     *   display name: 'EntryDirection'
      */
-    readonly entryType: $PropType['string'] | undefined;
+    readonly entryDirection: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,6 +98,24 @@ export namespace TrustEntry {
      *   display name: 'IsApproved'
      */
     readonly isApproved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecordedAt'
+     */
+    readonly recordedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +158,8 @@ export interface TrustEntry extends $ObjectTypeDefinition {
     strictProps: TrustEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TrustEntry';
-    description: 'An append-only ledger entry for trust account deposits and disbursements, requiring attorney approval for outflows.';
-    displayName: 'Trust Account Entry';
+    description: 'An append-only ledger entry for trust funds; disbursement requires explicit attorney approval.';
+    displayName: 'Trust Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +167,13 @@ export interface TrustEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      matter: $ObjectMetadata.Link<Matter, false>;
+      approvingAttorney: $ObjectMetadata.Link<Attorney, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +182,15 @@ export interface TrustEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Amount'
+       *   display name: 'ApprovedByAttorneyId'
        */
-      amount: $PropertyDef<'double', 'nullable', 'single'>;
+      approvedByAttorneyId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ApprovingAttorneyId'
+       *   display name: 'CanonicalTargetId'
        */
-      approvingAttorneyId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +212,15 @@ export interface TrustEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryDate'
+       *   display name: 'EntryAmount'
        */
-      entryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      entryAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntryType'
+       *   display name: 'EntryDirection'
        */
-      entryType: $PropertyDef<'string', 'nullable', 'single'>;
+      entryDirection: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,6 +239,24 @@ export interface TrustEntry extends $ObjectTypeDefinition {
        *   display name: 'IsApproved'
        */
       isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecordedAt'
+       */
+      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

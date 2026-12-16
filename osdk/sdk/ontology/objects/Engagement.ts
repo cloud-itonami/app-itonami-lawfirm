@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Matter } from './Matter.js';
-import type { Attorney } from './Attorney.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +17,39 @@ import type {
 
 export namespace Engagement {
   export type PropertyKeys =
+    | 'agreedFeeAmount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'engagementDate'
-    | 'engagementTerms'
+    | 'engagementScope'
     | 'entityId'
     | 'executionMode'
     | 'feeStructure'
     | 'governanceStatus'
-    | 'isJointEngagement'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'signedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly attorneys: Attorney.ObjectSet;
     readonly matter: $SingleLinkAccessor<Matter>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AgreedFeeAmount'
+     */
+    readonly agreedFeeAmount: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +65,9 @@ export namespace Engagement {
     /**
      *   property status: active
      *
-     *   display name: 'EngagementDate'
+     *   display name: 'EngagementScope'
      */
-    readonly engagementDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EngagementTerms'
-     */
-    readonly engagementTerms: $PropType['string'] | undefined;
+    readonly engagementScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +95,27 @@ export namespace Engagement {
     /**
      *   property status: active
      *
-     *   display name: 'IsJointEngagement'
+     *   display name: 'IsActive'
      */
-    readonly isJointEngagement: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignedAt'
+     */
+    readonly signedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +158,7 @@ export interface Engagement extends $ObjectTypeDefinition {
     strictProps: Engagement.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Engagement';
-    description: 'A formal engagement linking an attorney to a matter, establishing the attorney-actor relationship.';
+    description: 'The formal engagement agreement linking an attorney to a matter, including fee terms and scope.';
     displayName: 'Engagement';
     icon: {
       type: 'blueprint';
@@ -141,19 +167,30 @@ export interface Engagement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attorneys: $ObjectMetadata.Link<Attorney, true>;
       matter: $ObjectMetadata.Link<Matter, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AgreedFeeAmount'
+       */
+      agreedFeeAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,15 +206,9 @@ export interface Engagement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EngagementDate'
+       *   display name: 'EngagementScope'
        */
-      engagementDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EngagementTerms'
-       */
-      engagementTerms: $PropertyDef<'string', 'nullable', 'single'>;
+      engagementScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +236,27 @@ export interface Engagement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsJointEngagement'
+       *   display name: 'IsActive'
        */
-      isJointEngagement: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignedAt'
+       */
+      signedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

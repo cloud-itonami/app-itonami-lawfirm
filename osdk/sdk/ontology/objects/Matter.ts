@@ -1,10 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Engagement } from './Engagement.js';
-import type { ConflictScreening } from './ConflictScreening.js';
 import type { Deadline } from './Deadline.js';
-import type { TrustEntry } from './TrustEntry.js';
+import type { ConflictScreening } from './ConflictScreening.js';
+import type { Engagement } from './Engagement.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,34 +21,44 @@ import type {
 
 export namespace Matter {
   export type PropertyKeys =
-    | 'closingDate'
+    | 'canonicalTargetId'
+    | 'closedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeDate'
-    | 'isActive'
+    | 'isConflictFree'
     | 'matterStatus'
     | 'matterTitle'
-    | 'practiceArea'
+    | 'matterType'
+    | 'ontologyVerificationState'
+    | 'openedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly conflictScreenings: ConflictScreening.ObjectSet;
     readonly deadlines: Deadline.ObjectSet;
     readonly engagements: Engagement.ObjectSet;
-    readonly trustEntries: TrustEntry.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClosingDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly closingDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClosedAt'
+     */
+    readonly closedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +92,9 @@ export namespace Matter {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeDate'
+     *   display name: 'IsConflictFree'
      */
-    readonly intakeDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isConflictFree: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -105,9 +110,27 @@ export namespace Matter {
     /**
      *   property status: active
      *
-     *   display name: 'PracticeArea'
+     *   display name: 'MatterType'
      */
-    readonly practiceArea: $PropType['string'] | undefined;
+    readonly matterType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OpenedAt'
+     */
+    readonly openedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -150,7 +173,7 @@ export interface Matter extends $ObjectTypeDefinition {
     strictProps: Matter.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Matter';
-    description: 'A legal matter (case) managed by the firm, from intake through resolution.';
+    description: 'A legal matter representing an engagement lifecycle from intake through resolution, governed by attorney judgment at every transition.';
     displayName: 'Matter';
     icon: {
       type: 'blueprint';
@@ -159,16 +182,17 @@ export interface Matter extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       conflictScreenings: $ObjectMetadata.Link<ConflictScreening, true>;
       deadlines: $ObjectMetadata.Link<Deadline, true>;
       engagements: $ObjectMetadata.Link<Engagement, true>;
-      trustEntries: $ObjectMetadata.Link<TrustEntry, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -177,9 +201,15 @@ export interface Matter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClosingDate'
+       *   display name: 'CanonicalTargetId'
        */
-      closingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClosedAt'
+       */
+      closedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,15 +243,9 @@ export interface Matter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeDate'
+       *   display name: 'IsConflictFree'
        */
-      intakeDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isConflictFree: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,9 +261,27 @@ export interface Matter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PracticeArea'
+       *   display name: 'MatterType'
        */
-      practiceArea: $PropertyDef<'string', 'nullable', 'single'>;
+      matterType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OpenedAt'
+       */
+      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

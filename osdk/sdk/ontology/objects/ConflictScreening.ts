@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Matter } from './Matter.js';
+import type { Attorney } from './Attorney.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,40 @@ import type {
 
 export namespace ConflictScreening {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conflictNotes'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasConflict'
-    | 'screeningDate'
-    | 'screeningNotes'
+    | 'hasWaiver'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'screenedAt'
+    | 'screenedByAttorneyId'
     | 'screeningResult'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'waiverObtained';
+    | 'validationDigest';
 
   export interface Links {
     readonly matter: $SingleLinkAccessor<Matter>;
+    readonly screeningAttorney: $SingleLinkAccessor<Attorney>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConflictNotes'
+     */
+    readonly conflictNotes: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +85,33 @@ export namespace ConflictScreening {
     /**
      *   property status: active
      *
-     *   display name: 'HasConflict'
+     *   display name: 'HasWaiver'
      */
-    readonly hasConflict: $PropType['boolean'] | undefined;
+    readonly hasWaiver: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly screeningDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningNotes'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly screeningNotes: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScreenedAt'
+     */
+    readonly screenedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScreenedByAttorneyId'
+     */
+    readonly screenedByAttorneyId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +130,6 @@ export namespace ConflictScreening {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WaiverObtained'
-     */
-    readonly waiverObtained: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +160,7 @@ export interface ConflictScreening extends $ObjectTypeDefinition {
     strictProps: ConflictScreening.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ConflictScreening';
-    description: "A conflict-of-interest screening record per matter, enforcing the firm's ethical obligations under professional conduct rules.";
+    description: 'A record of conflict-of-interest screening performed before matter intake.';
     displayName: 'Conflict Screening';
     icon: {
       type: 'blueprint';
@@ -146,18 +169,31 @@ export interface ConflictScreening extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       matter: $ObjectMetadata.Link<Matter, false>;
+      screeningAttorney: $ObjectMetadata.Link<Attorney, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConflictNotes'
+       */
+      conflictNotes: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +227,33 @@ export interface ConflictScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasConflict'
+       *   display name: 'HasWaiver'
        */
-      hasConflict: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hasWaiver: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningDate'
+       *   display name: 'OntologyVerificationState'
        */
-      screeningDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningNotes'
+       *   display name: 'RepositoryAnchorId'
        */
-      screeningNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScreenedAt'
+       */
+      screenedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScreenedByAttorneyId'
+       */
+      screenedByAttorneyId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +272,6 @@ export interface ConflictScreening extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WaiverObtained'
-       */
-      waiverObtained: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.ConflictScreening';
     status: 'ACTIVE';
