@@ -17,16 +17,19 @@ import type {
 
 export namespace Deadline {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'daysRemaining'
     | 'deadlineDate'
     | 'deadlineType'
     | 'egressPermitted'
     | 'entityId'
-    | 'escalationLevel'
+    | 'escalatedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompliant'
+    | 'isEscalated'
+    | 'isMet'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,15 +41,15 @@ export namespace Deadline {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DaysRemaining'
+     *   display name: 'CreatedAt'
      */
-    readonly daysRemaining: $PropType['integer'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +77,9 @@ export namespace Deadline {
     /**
      *   property status: active
      *
-     *   display name: 'EscalationLevel'
+     *   display name: 'EscalatedAt'
      */
-    readonly escalationLevel: $PropType['integer'] | undefined;
+    readonly escalatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +95,27 @@ export namespace Deadline {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompliant'
+     *   display name: 'IsEscalated'
      */
-    readonly isCompliant: $PropType['boolean'] | undefined;
+    readonly isEscalated: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsMet'
+     */
+    readonly isMet: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface Deadline extends $ObjectTypeDefinition {
     strictProps: Deadline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Deadline';
-    description: 'A court or statutory deadline tracked within a matter, with escalation and compliance monitoring.';
+    description: 'A court or contractual deadline attached to a matter, with escalation tracking.';
     displayName: 'Deadline';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface Deadline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       matter: $ObjectMetadata.Link<Matter, false>;
@@ -161,15 +182,15 @@ export interface Deadline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DaysRemaining'
+       *   display name: 'CreatedAt'
        */
-      daysRemaining: $PropertyDef<'integer', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +218,9 @@ export interface Deadline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EscalationLevel'
+       *   display name: 'EscalatedAt'
        */
-      escalationLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      escalatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +236,27 @@ export interface Deadline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompliant'
+       *   display name: 'IsEscalated'
        */
-      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEscalated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsMet'
+       */
+      isMet: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

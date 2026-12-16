@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace escalateDeadline {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    daysRemaining: {
-      displayName: 'DaysRemaining';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
     };
     deadlineDate: {
       displayName: 'DeadlineDate';
@@ -47,11 +47,11 @@ export namespace escalateDeadline {
       nullable: false;
       type: 'string';
     };
-    escalationLevel: {
-      displayName: 'EscalationLevel';
+    escalatedAt: {
+      displayName: 'EscalatedAt';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -65,11 +65,29 @@ export namespace escalateDeadline {
       nullable: false;
       type: 'string';
     };
-    isCompliant: {
-      displayName: 'IsCompliant';
+    isEscalated: {
+      displayName: 'IsEscalated';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    isMet: {
+      displayName: 'IsMet';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,12 @@ export namespace escalateDeadline {
   };
 
   /**
-   * Increases the escalation level of a deadline when it is approaching or has been missed, triggering notification workflows.
+   * Escalates a deadline that is approaching or at risk of being missed.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly daysRemaining?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly deadlineDate: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +119,19 @@ export namespace escalateDeadline {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly escalationLevel?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly escalatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCompliant: ActionParam.PrimitiveType<'boolean'>;
+    readonly isEscalated: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly isMet?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace escalateDeadline {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Increases the escalation level of a deadline when it is approaching or has been missed, triggering notification workflows.
+     * Escalates a deadline that is approaching or at risk of being missed.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: escalateDeadline.Params,
@@ -132,29 +156,32 @@ export namespace escalateDeadline {
 }
 
 /**
- * Increases the escalation level of a deadline when it is approaching or has been missed, triggering notification workflows.
+ * Escalates a deadline that is approaching or at risk of being missed.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} [daysRemaining]
  * @param {ActionParam.PrimitiveType<"timestamp">} deadlineDate
  * @param {ActionParam.PrimitiveType<"string">} deadlineType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"integer">} [escalationLevel]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [escalatedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isCompliant
+ * @param {ActionParam.PrimitiveType<"boolean">} isEscalated
+ * @param {ActionParam.PrimitiveType<"boolean">} [isMet]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface escalateDeadline extends ActionDefinition<escalateDeadline.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'escalateDeadline';
-    description: 'Increases the escalation level of a deadline when it is approaching or has been missed, triggering notification workflows.';
+    description: 'Escalates a deadline that is approaching or at risk of being missed.';
     displayName: 'Escalate Deadline';
     modifiedEntities: {
       Deadline: {

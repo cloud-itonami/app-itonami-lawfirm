@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace closeMatter {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    closingDate: {
-      displayName: 'ClosingDate';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    closedAt: {
+      displayName: 'ClosedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -47,14 +53,8 @@ export namespace closeMatter {
       nullable: false;
       type: 'string';
     };
-    intakeDate: {
-      displayName: 'IntakeDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    isActive: {
-      displayName: 'IsActive';
+    isConflictFree: {
+      displayName: 'IsConflictFree';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -71,10 +71,28 @@ export namespace closeMatter {
       nullable: false;
       type: 'string';
     };
-    practiceArea: {
-      displayName: 'PracticeArea';
+    matterType: {
+      displayName: 'MatterType';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    openedAt: {
+      displayName: 'OpenedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,10 +110,12 @@ export namespace closeMatter {
   };
 
   /**
-   * Transitions a matter to closed status, records the closing date, and sets isActive to false.
+   * Closes an active matter, requiring attorney approval and final trust reconciliation.
    */
   export interface Params {
-    readonly closingDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly closedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,15 +127,19 @@ export namespace closeMatter {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly intakeDate?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isConflictFree?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly matterStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly matterTitle: ActionParam.PrimitiveType<'string'>;
 
-    readonly practiceArea: ActionParam.PrimitiveType<'string'>;
+    readonly matterType?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly openedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace closeMatter {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions a matter to closed status, records the closing date, and sets isActive to false.
+     * Closes an active matter, requiring attorney approval and final trust reconciliation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: closeMatter.Params,
@@ -140,30 +164,33 @@ export namespace closeMatter {
 }
 
 /**
- * Transitions a matter to closed status, records the closing date, and sets isActive to false.
+ * Closes an active matter, requiring attorney approval and final trust reconciliation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [closingDate]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [closedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [intakeDate]
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isConflictFree]
  * @param {ActionParam.PrimitiveType<"string">} matterStatus
  * @param {ActionParam.PrimitiveType<"string">} matterTitle
- * @param {ActionParam.PrimitiveType<"string">} practiceArea
+ * @param {ActionParam.PrimitiveType<"string">} [matterType]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} openedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface closeMatter extends ActionDefinition<closeMatter.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'closeMatter';
-    description: 'Transitions a matter to closed status, records the closing date, and sets isActive to false.';
+    description: 'Closes an active matter, requiring attorney approval and final trust reconciliation.';
     displayName: 'Close Matter';
     modifiedEntities: {
       Matter: {

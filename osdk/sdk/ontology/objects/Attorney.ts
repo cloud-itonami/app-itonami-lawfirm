@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Engagement } from './Engagement.js';
+import type { TrustEntry } from './TrustEntry.js';
+import type { ConflictScreening } from './ConflictScreening.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +19,24 @@ import type {
 export namespace Attorney {
   export type PropertyKeys =
     | 'attorneyName'
+    | 'barNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
     | 'isPartner'
-    | 'joinedDate'
-    | 'licenseNumber'
-    | 'trustAccountAuthorized'
+    | 'joinedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly engagement: $SingleLinkAccessor<Engagement>;
+    readonly approvedTrustEntries: TrustEntry.ObjectSet;
+    readonly screenedConflicts: ConflictScreening.ObjectSet;
   }
 
   export interface Props {
@@ -41,6 +46,18 @@ export namespace Attorney {
      *   display name: 'AttorneyName'
      */
     readonly attorneyName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BarNumber'
+     */
+    readonly barNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +91,33 @@ export namespace Attorney {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IsPartner'
      */
     readonly isPartner: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JoinedDate'
+     *   display name: 'JoinedAt'
      */
-    readonly joinedDate: $PropType['timestamp'] | undefined;
+    readonly joinedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly licenseNumber: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrustAccountAuthorized'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly trustAccountAuthorized: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface Attorney extends $ObjectTypeDefinition {
     strictProps: Attorney.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Attorney';
-    description: 'A licensed attorney who governs decisions on matters and approves financial actions.';
+    description: 'A licensed attorney who must approve all governed actions; no operation proceeds without attorney judgment.';
     displayName: 'Attorney';
     icon: {
       type: 'blueprint';
@@ -146,13 +169,14 @@ export interface Attorney extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      engagement: $ObjectMetadata.Link<Engagement, false>;
+      approvedTrustEntries: $ObjectMetadata.Link<TrustEntry, true>;
+      screenedConflicts: $ObjectMetadata.Link<ConflictScreening, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,6 +188,18 @@ export interface Attorney extends $ObjectTypeDefinition {
        *   display name: 'AttorneyName'
        */
       attorneyName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BarNumber'
+       */
+      barNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +233,33 @@ export interface Attorney extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IsPartner'
        */
       isPartner: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JoinedDate'
+       *   display name: 'JoinedAt'
        */
-      joinedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      joinedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      licenseNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrustAccountAuthorized'
+       *   display name: 'RepositoryAnchorId'
        */
-      trustAccountAuthorized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

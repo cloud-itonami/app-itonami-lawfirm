@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveTrustDisbursement {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    amount: {
-      displayName: 'Amount';
+    approvedByAttorneyId: {
+      displayName: 'ApprovedByAttorneyId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
-    approvingAttorneyId: {
-      displayName: 'ApprovingAttorneyId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -41,14 +41,14 @@ export namespace approveTrustDisbursement {
       nullable: false;
       type: 'string';
     };
-    entryDate: {
-      displayName: 'EntryDate';
+    entryAmount: {
+      displayName: 'EntryAmount';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'double';
     };
-    entryType: {
-      displayName: 'EntryType';
+    entryDirection: {
+      displayName: 'EntryDirection';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -68,8 +68,26 @@ export namespace approveTrustDisbursement {
     isApproved: {
       displayName: 'IsApproved';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    recordedAt: {
+      displayName: 'RecordedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,12 @@ export namespace approveTrustDisbursement {
   };
 
   /**
-   * Marks a trust account disbursement entry as approved by an attorney, which is a prerequisite for the disbursement to be executed.
+   * Approves a pending trust disbursement entry; only an attorney can approve.
    */
   export interface Params {
-    readonly amount: ActionParam.PrimitiveType<'double'>;
+    readonly approvedByAttorneyId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly approvingAttorneyId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +117,21 @@ export namespace approveTrustDisbursement {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly entryDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly entryAmount: ActionParam.PrimitiveType<'double'>;
 
-    readonly entryType: ActionParam.PrimitiveType<'string'>;
+    readonly entryDirection: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isApproved: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly recordedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace approveTrustDisbursement {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a trust account disbursement entry as approved by an attorney, which is a prerequisite for the disbursement to be executed.
+     * Approves a pending trust disbursement entry; only an attorney can approve.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveTrustDisbursement.Params,
@@ -132,29 +156,32 @@ export namespace approveTrustDisbursement {
 }
 
 /**
- * Marks a trust account disbursement entry as approved by an attorney, which is a prerequisite for the disbursement to be executed.
+ * Approves a pending trust disbursement entry; only an attorney can approve.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} amount
- * @param {ActionParam.PrimitiveType<"string">} [approvingAttorneyId]
+ * @param {ActionParam.PrimitiveType<"string">} [approvedByAttorneyId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"timestamp">} entryDate
- * @param {ActionParam.PrimitiveType<"string">} entryType
+ * @param {ActionParam.PrimitiveType<"double">} entryAmount
+ * @param {ActionParam.PrimitiveType<"string">} entryDirection
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"boolean">} isApproved
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [recordedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveTrustDisbursement extends ActionDefinition<approveTrustDisbursement.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveTrustDisbursement';
-    description: 'Marks a trust account disbursement entry as approved by an attorney, which is a prerequisite for the disbursement to be executed.';
+    description: 'Approves a pending trust disbursement entry; only an attorney can approve.';
     displayName: 'Approve Trust Disbursement';
     modifiedEntities: {
       TrustEntry: {
